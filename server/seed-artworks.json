@@ -1,0 +1,140 @@
+[
+  {
+    "id": 1,
+    "title": "The Medina in Colour",
+    "category": "Cities & Memory",
+    "image": "/images/artworks/artwork-02.jpg"
+  },
+  {
+    "id": 2,
+    "title": "Amazigh Echoes",
+    "category": "Heritage & Symbols",
+    "image": "/images/artworks/artwork-01.jpg"
+  },
+  {
+    "id": 3,
+    "title": "Fragments of a Face",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-04.jpg"
+  },
+  {
+    "id": 4,
+    "title": "The White Kasbah",
+    "category": "Cities & Memory",
+    "image": "/images/artworks/artwork-03.jpg"
+  },
+  {
+    "id": 5,
+    "title": "Colourful Silences",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-05.jpg"
+  },
+  {
+    "id": 6,
+    "title": "The Blue Gaze",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-06.jpg"
+  },
+  {
+    "id": 7,
+    "title": "A Village of Stories",
+    "category": "Cities & Memory",
+    "image": "/images/artworks/artwork-07.jpg"
+  },
+  {
+    "id": 8,
+    "title": "The Painted Woman",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-08.jpg"
+  },
+  {
+    "id": 9,
+    "title": "Memory in Ochre",
+    "category": "Heritage & Symbols",
+    "image": "/images/artworks/artwork-09.jpg"
+  },
+  {
+    "id": 10,
+    "title": "A Portrait of Heritage",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-10.jpg"
+  },
+  {
+    "id": 11,
+    "title": "The Red Headscarf",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-11.jpg"
+  },
+  {
+    "id": 12,
+    "title": "The Old Medina",
+    "category": "Cities & Memory",
+    "image": "/images/artworks/artwork-12.jpg"
+  },
+  {
+    "id": 13,
+    "title": "The Amazigh Woman",
+    "category": "Heritage & Symbols",
+    "image": "/images/artworks/artwork-13.jpg"
+  },
+  {
+    "id": 14,
+    "title": "Golden Threads",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-14.jpg"
+  },
+  {
+    "id": 15,
+    "title": "A Story in Blue",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-15.jpg"
+  },
+  {
+    "id": 16,
+    "title": "The Woman of the Red Medina",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-16-ilhame.webp"
+  },
+  {
+    "id": 17,
+    "title": "The Blue City by the Sea",
+    "category": "Cities & Memory",
+    "image": "/images/artworks/artwork-17-ilhame.webp"
+  },
+  {
+    "id": 18,
+    "title": "The Mosaic Camel",
+    "category": "Heritage & Symbols",
+    "image": "/images/artworks/artwork-18-ilhame.webp"
+  },
+  {
+    "id": 19,
+    "title": "The Woman Among Colourful Houses",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-19-ilhame.webp"
+  },
+  {
+    "id": 20,
+    "title": "Fragments of Colour",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-20-ilhame.webp"
+  },
+  {
+    "id": 21,
+    "title": "The Blue Caftan",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-21-ilhame.webp"
+  },
+  {
+    "id": 22,
+    "title": "The Amazigh City",
+    "category": "Cities & Memory",
+    "image": "/images/artworks/artwork-22-ilhame.webp"
+  },
+  {
+    "id": 23,
+    "title": "The Red Portrait",
+    "category": "Women & Identity",
+    "image": "/images/artworks/artwork-23-ilhame.webp"
+  }
+]

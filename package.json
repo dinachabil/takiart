@@ -1,23 +1,28 @@
 {
-  "name": "taki-art-artist-website",
-  "private": true,
+  "name": "taki-art-api",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "start": "node server/index.js",
+    "dev:api": "node --watch server/index.js",
+    "migrate": "node server/migrate.js",
     "build": "vite build",
+    "dev": "vite",
     "preview": "vite preview"
   },
   "dependencies": {
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "framer-motion": "^12.23.0",
+    "jsonwebtoken": "^9.0.2",
+    "lucide-react": "^0.468.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.12.0",
     "react": "latest",
     "react-dom": "latest",
-    "framer-motion": "^12.23.0",
-    "lucide-react": "^0.468.0"
-  },
-  "devDependencies": {},
-  "overrides": {
-    "rollup": "4.34.8"
+    "vite": "latest"
   }
 }
