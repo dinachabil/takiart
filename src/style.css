@@ -708,12 +708,93 @@ button, a { min-height: 44px; min-width: 44px; display: inline-flex; align-items
 @media(max-width:620px){.admin-shell{display:block}.admin-sidebar{position:relative;height:auto;min-height:0;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:14px}.admin-brand{grid-column:1/-1;padding-bottom:12px}.admin-side-label{grid-column:1/-1}.admin-sidebar .admin-side-exit{margin:0;border:0}.admin-main{padding:22px 14px}.admin-top{align-items:flex-start;gap:12px}.admin-top h1{font-size:30px}.admin-top-actions{flex-direction:column;align-items:flex-end;gap:7px}.admin-welcome{padding:27px 23px}.admin-welcome h2{font-size:38px}.admin-welcome-seal{width:65px;height:65px;font-size:12px}.admin-stats{gap:8px}.admin-stats>div{padding:14px}.admin-panel{padding:20px 15px}.admin-form-grid{grid-template-columns:1fr}.admin-form-grid .wide{grid-column:auto}.admin-art-row{gap:8px}.admin-art-row img{width:44px;height:52px}.admin-art-row b{font-size:13px}.admin-art-row button{padding:7px}.admin-quick{grid-template-columns:1fr}.admin-login-card{padding:35px 24px}}
 
 /* Website contact form */
-.public-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0;max-width:680px}
-.public-contact-form label{display:flex;flex-direction:column;gap:7px;color:inherit;font-size:.78rem;letter-spacing:.04em}
+.public-contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:32px 0;max-width:720px}
+.public-contact-form label{position:relative;display:flex;flex-direction:column;gap:8px;color:inherit;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
 .public-contact-form label:nth-child(4){grid-column:1/-1}
-.public-contact-form input,.public-contact-form textarea{width:100%;padding:13px 14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:inherit;font:inherit;outline:none}
-.public-contact-form textarea{resize:vertical;min-height:110px}
-.public-contact-form input:focus,.public-contact-form textarea:focus{border-color:currentColor}
-.public-contact-form button{grid-column:1/-1;justify-self:start;cursor:pointer}
-.admin-row-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-@media(max-width:640px){.public-contact-form{grid-template-columns:1fr}.public-contact-form label:nth-child(4){grid-column:auto}.public-contact-form button{grid-column:auto}}
+.public-contact-form label.has-error input,.public-contact-form label.has-error textarea{border-color:#c56a42;box-shadow:0 0 0 3px rgba(197,106,66,.15)}
+.public-contact-form label.has-error::after{content:attr(data-error);position:absolute;bottom:-18px;left:0;font-size:.65rem;color:#c56a42;letter-spacing:.02em;animation:fadeIn .25s ease}
+.public-contact-form label.has-success input,.public-contact-form label.has-success textarea{border-color:#268653;box-shadow:0 0 0 3px rgba(38,134,83,.15)}
+.public-contact-form input,.public-contact-form textarea{width:100%;padding:16px 18px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);color:inherit;font:inherit;outline:none;transition:border-color .25s,background .25s,box-shadow .25s,transform .15s;border-radius:6px}
+.public-contact-form input:hover,.public-contact-form textarea:hover{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+.public-contact-form input:focus,.public-contact-form textarea:focus{border-color:currentColor;background:rgba(255,255,255,.12);box-shadow:0 0 0 3px currentColor;transform:translateY(-1px)}
+.public-contact-form textarea{resize:vertical;min-height:130px}
+.public-contact-form input::placeholder,.public-contact-form textarea::placeholder{color:rgba(255,255,255,.35);transition:opacity .2s}
+.public-contact-form input:focus::placeholder,.public-contact-form textarea:focus::placeholder{opacity:.4}
+.public-contact-form button{grid-column:1/-1;justify-self:start;cursor:pointer;position:relative;overflow:hidden}
+.contact-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 36px;background:linear-gradient(135deg,#e5b875 0%,#d5a86b 100%);border:1px solid #e5b875;color:#1c1a18;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border-radius:50px;transition:all .3s cubic-bezier(.22,1,.36,1);box-shadow:0 4px 20px rgba(229,184,117,.3)}
+.contact-button:hover{background:linear-gradient(135deg,#f0d5a4 0%,#e5b875 100%);transform:translateY(-3px);box-shadow:0 8px 30px rgba(229,184,117,.45)}
+.contact-button:active{transform:translateY(-1px)}
+.contact-button:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.contact-button::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.3),transparent);opacity:0;transition:opacity .3s}
+.contact-button:hover::before{opacity:1}
+.contact-button svg{transition:transform .3s ease}
+.contact-button:hover svg{transform:translateX(4px)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shakeX{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.public-contact-form label.shake input,.public-contact-form label.shake textarea{animation:shakeX .4s ease}
+@media(max-width:640px){.public-contact-form{grid-template-columns:1fr}.public-contact-form label:nth-child(4){grid-column:auto}.public-contact-form button{grid-column:auto}.contact-button{width:100%}}
+
+/* Purchase request form in modal */
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.admin-form-grid label{position:relative;display:flex;flex-direction:column;gap:8px;font-size:.72rem;letter-spacing:.08em;color:#6d6359;text-transform:uppercase}
+.admin-form-grid .wide{grid-column:1/-1}
+.admin-form-grid label.has-error input,.admin-form-grid label.has-error textarea,.admin-form-grid label.has-error select{border-color:#c56a42;box-shadow:0 0 0 3px rgba(197,106,66,.15)}
+.admin-form-grid label.has-error::after{content:attr(data-error);position:absolute;bottom:-18px;left:0;font-size:.62rem;color:#c56a42;letter-spacing:.02em;animation:fadeIn .25s ease}
+.admin-form-grid label.has-success input,.admin-form-grid label.has-success textarea,.admin-form-grid label.has-success select{border-color:#268653;box-shadow:0 0 0 3px rgba(38,134,83,.15)}
+.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea{width:100%;padding:14px 16px;border:1px solid #d4c8b8;background:#fffdf8;color:#1c1a18;font:13px 'DM Sans';outline:none;transition:border-color .25s,background .25s,box-shadow .25s,transform .15s;border-radius:6px}
+.admin-form-grid input:hover,.admin-form-grid select:hover,.admin-form-grid textarea:hover{border-color:#b8a898;background:#fffaf3}
+.admin-form-grid input:focus,.admin-form-grid select:focus,.admin-form-grid textarea:focus{border-color:#9b452b;background:#fff;box-shadow:0 0 0 3px rgba(155,69,43,.12);transform:translateY(-1px)}
+.admin-form-grid select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d6359' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:42px}
+.admin-form-grid textarea{min-height:110px;resize:vertical}
+.admin-form-grid input::placeholder,.admin-form-grid textarea::placeholder{color:#a89d8f;transition:opacity .2s}
+.admin-form-grid input:focus::placeholder,.admin-form-grid textarea:focus::placeholder{opacity:.4}
+.button-dark{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 28px;background:#172c3b;color:#f8eddd;border:1px solid #172c3b;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-radius:50px;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.button-dark:hover{background:#9b452b;border-color:#9b452b;color:#fff;transform:translateY(-2px);box-shadow:0 6px 24px rgba(155,69,43,.35)}
+.button-dark:active{transform:translateY(0)}
+.button-dark svg{transition:transform .3s ease}
+.button-dark:hover svg{transform:translateX(4px)}
+
+/* Admin form improvements */
+.admin-inline-form{display:flex;gap:10px;margin-bottom:22px}
+.admin-inline-form input{flex:1;padding:12px 14px;border:1px solid #d4c8b8;background:#fffdf8;color:#1c1a18;font:13px 'DM Sans';border-radius:6px;outline:none;transition:border-color .2s,box-shadow .2s}
+.admin-inline-form input:focus{border-color:#9b452b;box-shadow:0 0 0 3px rgba(155,69,43,.12)}
+.admin-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;background:#172c3b;color:#f8eddd;border:1px solid #172c3b;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;border-radius:50px;transition:all .3s cubic-bezier(.22,1,.36,1)}
+.admin-primary:hover{background:#9b452b;border-color:#9b452b;transform:translateY(-2px);box-shadow:0 6px 24px rgba(155,69,43,.35)}
+
+/* Enhanced login form */
+.admin-login-card input{width:100%;padding:15px 16px;border:1px solid #d4c8b8;background:#fffdf8;color:#1c1a18;font:13px 'DM Sans';border-radius:6px;outline:none;transition:border-color .2s,box-shadow .2s,transform .15s;margin:18px 0 10px}
+.admin-login-card input:focus{border-color:#9b452b;box-shadow:0 0 0 3px rgba(155,69,43,.12);transform:translateY(-1px)}
+.admin-login-card input::placeholder{color:#a89d8f}
+
+/* Form field floating label effect for admin forms */
+.admin-form-grid label.floating{padding-top:12px}
+.admin-form-grid label.floating input,.admin-form-grid label.floating textarea,.admin-form-grid label.floating select{padding-top:20px;padding-bottom:10px}
+.admin-form-grid label.floating > span:first-child{position:absolute;top:50%;left:16px;transform:translateY(-50%);font-size:13px;color:#a89d8f;pointer-events:none;transition:all .2s ease;background:transparent;padding:0 4px}
+.admin-form-grid label.floating input:focus + span,.admin-form-grid label.floating input:not(:placeholder-shown) + span,.admin-form-grid label.floating textarea:focus + span,.admin-form-grid label.floating textarea:not(:placeholder-shown) + span,.admin-form-grid label.floating select:focus + span,.admin-form-grid label.floating select:not([value='']) + span{top:0;font-size:.65rem;color:#9b452b;text-transform:uppercase;letter-spacing:.06em}
+
+/* Contact form error/success message */
+.contact-error{display:block;margin-top:12px;padding:12px 16px;background:rgba(197,106,66,.12);border:1px solid rgba(197,106,66,.3);color:#c56a42;font-size:.78rem;border-radius:6px;animation:fadeIn .3s ease}
+.contact-success{display:block;margin-top:12px;padding:12px 16px;background:rgba(38,134,83,.12);border:1px solid rgba(38,134,83,.3);color:#268653;font-size:.78rem;border-radius:6px;animation:fadeIn .3s ease}
+
+/* RTL form adjustments */
+.rtl .public-contact-form input,.rtl .public-contact-form textarea,.rtl .admin-form-grid input,.rtl .admin-form-grid select,.rtl .admin-form-grid textarea,.rtl .admin-login-card input{text-align:right}
+.rtl .public-contact-form label.has-error::after,.rtl .admin-form-grid label.has-error::after{left:auto;right:0}
+.rtl .admin-form-grid select{background-position:left 14px center;padding-right:16px;padding-left:42px}
+.rtl .contact-button svg,.rtl .button-dark svg{transform:rotate(180deg)}
+.rtl .contact-button:hover svg,.rtl .button-dark:hover svg{transform:rotate(180deg) translateX(-4px)}
+
+/* Enhanced modal form styling */
+.art-modal .admin-form-grid{margin-top:8px}
+.art-modal .button-dark{width:100%;margin-top:8px}
+.art-modal small{display:block;margin-top:12px;padding:10px 12px;background:rgba(155,69,43,.08);border:1px solid rgba(155,69,43,.15);color:#9b452b;font-size:.7rem;border-radius:6px;animation:fadeIn .3s ease}
+
+/* Focus visible for accessibility */
+.public-contact-form input:focus-visible,.public-contact-form textarea:focus-visible,.admin-form-grid input:focus-visible,.admin-form-grid select:focus-visible,.admin-form-grid textarea:focus-visible,.admin-login-card input:focus-visible,.contact-button:focus-visible,.button-dark:focus-visible,.admin-primary:focus-visible{outline:2px solid #9b452b;outline-offset:2px}
+.contact-button:focus-visible,.button-dark:focus-visible,.admin-primary:focus-visible{outline-color:#e5b875}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .public-contact-form input,.public-contact-form textarea,.admin-form-grid input,.admin-form-grid select,.admin-form-grid textarea,.admin-login-card input,.contact-button,.button-dark,.admin-primary{transition:none!important}
+  .public-contact-form label.has-error::after{animation:none}
+  .public-contact-form label.shake input,.public-contact-form label.shake textarea{animation:none}
+}
