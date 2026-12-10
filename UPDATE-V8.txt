@@ -1,0 +1,15 @@
+TAKI ART V8 – Site refinement
+
+Changes:
+- Added a dedicated Puzzle d'Art product section using the supplied product/experience images.
+- Added Puzzle d'Art to desktop and mobile navigation in EN/FR/AR.
+- Removed the standalone manifesto and interlude text-only sections and the placeholder exhibitions section to reduce repetition and excess vertical whitespace.
+- Kept the main artist About section, artworks gallery, wearable art, contact, artist/admin functionality, and purchase/message flows.
+- Simplified mobile header: logo + menu button; language selection and WhatsApp moved into the opened menu.
+- Tightened spacing and improved responsive layout for the product section.
+
+Run frontend from the project root:
+  npm install
+  npm run dev
+
+Run backend separately from the existing server setup as before. Preserve your existing .env and database. No migrations are required for these frontend-only changes.
