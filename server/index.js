@@ -18,7 +18,9 @@ const pool = mysql.createPool({
   user: process.env.DATABASE_USER || 'root',
   password: process.env.DATABASE_PASSWORD || '',
   database: process.env.DATABASE_NAME || 'taki_art',
-  waitForConnections: true, connectionLimit: 10, charset: 'utf8mb4'
+  waitForConnections: true, connectionLimit: 10, charset: 'utf8mb4',
+  // The app connects to a local MySQL server; this permits caching_sha2_password RSA key exchange on localhost.
+  allowPublicKeyRetrieval: ['localhost','127.0.0.1','::1'].includes(process.env.DATABASE_HOST || '127.0.0.1')
 });
 app.use(cors({ origin: process.env.CLIENT_ORIGIN?.split(',') || 'http://localhost:5173' }));
 app.use(express.json({ limit: '2mb' }));

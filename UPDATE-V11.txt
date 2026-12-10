@@ -1,0 +1,14 @@
+TAKI ART — V11 UPDATE
+
+Included:
+- Removed the artist showcase cards from the homepage. Artists remain accessible from the Artworks page and the Artists navigation link.
+- Added the five supplied Puzzle d’Art product images as a clickable gallery.
+- Clicking a product image opens a full-screen lightbox; previous/next arrows, keyboard arrows, Escape and backdrop click are supported.
+- The artwork price remains optional. Existing records with no price continue to display “Price on request”.
+- Kept the existing artist admin workflow: add/edit artist name, introduction/biography, profile photo, cover image, city, country, style and social links; add artworks and associate them with an artist.
+- Added local MySQL caching_sha2_password public-key retrieval support for localhost connections to resolve the reported PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED error.
+
+Important:
+- Keep your existing .env file. Do not replace it with .env.example.
+- No database reset or destructive migration is required.
+- Run npm install, then run npm run dev and npm run dev:api in separate terminals.

@@ -1,0 +1,25 @@
+TAKI ART V10 – Artist directory, optional artwork pricing and Jigsaw experience
+
+Included changes:
+- Added an Our Artists section to the homepage. Published artist profiles from the database appear automatically.
+- Artist cards open their individual artist profile pages; each profile lists only artworks linked to that artist.
+- Admin artist form explicitly labels the biography as the artist introduction/biography and retains profile photo, cover image, style, location and social links.
+- Artwork price remains optional. Empty prices are stored as NULL; currency can be MAD, EUR or USD. Existing artwork records are not assigned artificial prices.
+- Public artwork cards and artwork details show a price only when one exists; otherwise they display Price on request (localized).
+- Replaced the old 3x3 sliding-tile interaction with a drag-and-drop jigsaw-style puzzle experience. On touch devices, users can tap a loose piece and then its matching slot.
+- Tightened the gallery-to-next-section spacing to remove the oversized blank transition.
+
+Database:
+- Existing schema already supports nullable artwork prices and artist_id relationships. No destructive migration is included and no database reset is required.
+- Keep your existing .env file and database. Do not replace it with .env.example.
+
+Run frontend:
+  npm install
+  npm run dev
+
+Run backend in a second terminal:
+  npm run dev:api
+
+If your API is already running, leave it running. The project uses the existing MySQL database and API configuration.
+
+Note: Dependencies are not bundled in this ZIP. Install them with npm install on your computer.
