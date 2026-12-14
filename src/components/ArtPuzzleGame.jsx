@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect, useRef } from 'react';
 
 const SIZE = 3;
 const IMAGE = '/images/artworks/artwork-01.jpg';
@@ -28,27 +28,68 @@ export default function ArtPuzzleGame({ lang = 'fr' }) {
   const [placed, setPlaced] = useState({});
   const [selected, setSelected] = useState(null);
   const [dragging, setDragging] = useState(null);
+  const touchRef = useRef(null);
+  const [touch, setTouch] = useState(null);
   const done = Object.keys(placed).length === SIZE * SIZE;
   const remaining = useMemo(() => order.filter(piece => !Object.values(placed).includes(piece)), [order, placed]);
 
   function place(piece, slot) {
-    if (done || placed[slot] !== undefined || piece !== slot) return;
+    if (done || placed[slot] !== undefined || piece === null || piece !== slot) return;
     setPlaced(current => ({ ...current, [slot]: piece }));
     setSelected(null);
     setDragging(null);
+    setTouch(null);
+    touchRef.current = null;
   }
-  function restart() { setOrder(makeOrder().sort(() => Math.random() - .5)); setPlaced({}); setSelected(null); setDragging(null); }
+  function restart() { setOrder(makeOrder().sort(() => Math.random() - .5)); setPlaced({}); setSelected(null); setDragging(null); setTouch(null); touchRef.current = null; }
 
-  return <div className="art-puzzle-game" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
-    <div className="art-puzzle-game-head"><span>TAKI ART · PUZZLE D’ART</span><span>{Object.keys(placed).length.toString().padStart(2,'0')} / 09 {t.moves}</span></div>
-    <h3>{t.title}</h3>
-    <div className="jigsaw-board" role="group" aria-label="Jigsaw puzzle board">
-      {Array.from({length:9},(_,slot)=><button key={slot} type="button" className={`jigsaw-slot ${placed[slot]!==undefined?'is-filled':''} ${selected!==null?'can-select':''}`} onDragOver={e=>e.preventDefault()} onDrop={()=>dragging!==null&&place(dragging,slot)} onClick={()=>selected!==null&&place(selected,slot)} aria-label={`Puzzle position ${slot+1}`}>
-        {placed[slot]!==undefined?<PieceShape piece={placed[slot]}/>:<span>{String(slot+1).padStart(2,'0')}</span>}
-      </button>)}
+  const startTouch = (e, piece) => {
+    e.preventDefault();
+    const p = e.touches[0];
+    touchRef.current = { piece, x: p.clientX, y: p.clientY };
+    setTouch(touchRef.current);
+    setSelected(null);
+    setDragging(null);
+  };
+  const moveTouch = (e) => {
+    if (!touchRef.current) return;
+    e.preventDefault();
+    const p = e.touches[0];
+    touchRef.current = { ...touchRef.current, x: p.clientX, y: p.clientY };
+    setTouch(touchRef.current);
+  };
+  const endTouch = () => {
+    if (!touchRef.current) return;
+    const { piece, x, y } = touchRef.current;
+    touchRef.current = null;
+    setTouch(null);
+    const target = document.elementFromPoint(x, y);
+    const slotEl = target?.closest?.('[data-slot]');
+    if (slotEl) place(piece, Number(slotEl.dataset.slot));
+  };
+
+  useEffect(() => {
+    window.addEventListener('touchmove', moveTouch, { passive: false });
+    window.addEventListener('touchend', endTouch);
+    return () => {
+      window.removeEventListener('touchmove', moveTouch);
+      window.removeEventListener('touchend', endTouch);
+    };
+  }, []);
+
+  return (
+    <div className="art-puzzle-game" style={{ position: 'relative' }} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+      <div className="art-puzzle-game-head"><span>TAKI ART · PUZZLE D’ART</span><span>{Object.keys(placed).length.toString().padStart(2,'0')} / 09 {t.moves}</span></div>
+      <h3>{t.title}</h3>
+      <div className="jigsaw-board" role="group" aria-label="Jigsaw puzzle board">
+        {Array.from({length:9},(_,slot)=><button key={slot} type="button" className={`jigsaw-slot ${placed[slot]!==undefined?'is-filled':''} ${selected!==null?'can-select':''}`} data-slot={slot} onDragOver={e=>e.preventDefault()} onDrop={()=>dragging!==null&&place(dragging,slot)} onClick={()=>selected!==null&&place(selected,slot)} aria-label={`Puzzle position ${slot+1}`}>
+          {placed[slot]!==undefined?<PieceShape piece={placed[slot]}/>:<span>{String(slot+1).padStart(2,'0')}</span>}
+        </button>)}
+      </div>
+      {!done&&<div className="jigsaw-tray" aria-label="Loose puzzle pieces">{remaining.map(piece=><button key={piece} type="button" draggable className={`jigsaw-loose-piece ${selected===piece?'is-selected':''}`} onDragStart={()=>setDragging(piece)} onDragEnd={()=>setDragging(null)} onTouchStart={e=>startTouch(e,piece)} onClick={()=>setSelected(selected===piece?null:piece)} aria-label={`Select puzzle piece ${piece+1}`}><PieceShape piece={piece}/></button>)}</div>}
+      {touch&&<div style={{position:'absolute',left:touch.x-45,top:touch.y-45,width:90,height:90,zIndex:50,pointerEvents:'none'}}><PieceShape piece={touch.piece} size={90}/></div>}
+      <div className="art-puzzle-game-footer"><span>{t.pieces}: {Object.keys(placed).length}/09</span><button type="button" onClick={restart}>{t.shuffle} ↻</button></div>
+      <p className={`art-puzzle-feedback${done?' is-done':''}`} aria-live="polite">{done?<><strong>{t.solved}</strong> {t.success}</>:t.hint}</p>
     </div>
-    {!done&&<div className="jigsaw-tray" aria-label="Loose puzzle pieces">{remaining.map(piece=><button key={piece} type="button" draggable className={`jigsaw-loose-piece ${selected===piece?'is-selected':''}`} onDragStart={()=>setDragging(piece)} onDragEnd={()=>setDragging(null)} onClick={()=>setSelected(selected===piece?null:piece)} aria-label={`Select puzzle piece ${piece+1}`}><PieceShape piece={piece}/></button>)}</div>}
-    <div className="art-puzzle-game-footer"><span>{t.pieces}: {Object.keys(placed).length}/09</span><button type="button" onClick={restart}>{t.shuffle} ↻</button></div>
-    <p className={`art-puzzle-feedback${done?' is-done':''}`} aria-live="polite">{done?<><strong>{t.solved}</strong> {t.success}</>:t.hint}</p>
-  </div>;
+  );
 }

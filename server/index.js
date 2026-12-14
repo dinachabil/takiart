@@ -123,5 +123,15 @@ fs.mkdirSync(uploadDir,{recursive:true});
 const storage=multer.diskStorage({destination:(_req,_file,cb)=>cb(null,uploadDir),filename:(_req,file,cb)=>cb(null,`${Date.now()}-${Math.random().toString(36).slice(2,8)}${path.extname(file.originalname).toLowerCase()}`)});
 const upload=multer({storage,limits:{fileSize:8*1024*1024},fileFilter:(_req,file,cb)=>cb(null,/^image\/(jpeg|png|webp|gif)$/.test(file.mimetype))});
 app.post('/api/admin/upload',auth,upload.single('image'),(req,res)=>{if(!req.file)return res.status(400).json({error:'Choose an image (JPG, PNG, WEBP or GIF), max 8 MB'});res.status(201).json({url:`/uploads/${req.file.filename}`});});
+const distDir = path.resolve(__dirname, '..', 'dist');
+if (fs.existsSync(path.join(distDir, 'index.html'))) {
+  app.use(express.static(distDir));
+  app.use((req, res, next) => {
+    if (req.method !== 'GET') return next();
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/')) return next();
+    res.sendFile(path.join(distDir, 'index.html'), err => { if (err) next(); });
+  });
+  console.log('Serving production build from dist/');
+}
 app.use((err,_req,res,_next)=>{console.error(err);res.status(500).json({error:'Server error. Check API logs and database configuration.'});});
 app.listen(PORT,()=>console.log(`TAKI ART API listening on http://localhost:${PORT}`));
