@@ -287,7 +287,7 @@ body{background:#f3e5d0}
  .nav nav{display:none}
  .nav-right{gap:8px}
  .langs button{font-size:9px;padding:7px 8px}
- .nav-wa{width:36px;height:36px}
+  .nav-wa{width:36px;height:36px;color:#fff !important}
  .hero.hero-morocco{height:100svh;min-height:740px;padding:0}
  .hero-morocco .hero-back{
    background:
@@ -297,10 +297,10 @@ body{background:#f3e5d0}
  .hero-morocco .hero-content{
    left:5%;top:18%;width:90%;max-width:none;padding:0
  }
- .hero-morocco .eyebrow{font-size:8px;letter-spacing:3px;margin-bottom:15px}
- .hero-morocco h1{font-size:clamp(39px,11vw,60px)}
- .hero-morocco h1 em{font-size:22px;letter-spacing:5px}
- .hero-morocco .hero-content>p{font-size:15px;max-width:330px;margin-top:15px}
+  .hero-morocco .eyebrow{font-size:8px;letter-spacing:3px;margin-bottom:15px;color:#000}
+  .hero-morocco h1{font-size:clamp(39px,11vw,60px);color:#000}
+  .hero-morocco h1 em{font-size:22px;letter-spacing:5px;color:#000}
+  .hero-morocco .hero-content>p{font-size:15px;max-width:330px;margin-top:15px;color:#000}
  .hero-morocco .hero-actions{flex-wrap:wrap;gap:10px;margin-top:22px}
  .hero-morocco .button-gold,.hero-morocco .button-ghost{font-size:10px;padding:12px 15px}
  .hero-morocco .hero-real-art{top:54%;right:13%;width:58%;height:32%;transform:rotate(4deg)}
@@ -1765,7 +1765,7 @@ textarea:focus-visible, select:focus-visible {
  .nav{height:66px;padding:0 5%;gap:10px}
  .nav nav{display:none}
  .nav .langs{display:none}
- .nav .nav-wa{display:none}
+  .nav .nav-wa{display:flex}
  .nav-right{margin-left:auto;gap:8px}
  .hamb{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;background:rgba(255,255,255,.06)}
  .mobile-nav{display:flex;flex-direction:column;top:66px;left:0;right:0;position:fixed}
@@ -2157,5 +2157,1263 @@ body{overflow-x:clip}
     justify-content: center;
     position: relative;
     z-index: 10000;
+  }
+}
+
+/* RESPONSIVE HERO — dedicated uncropped portrait composition */
+.site,
+.site * { min-width: 0; }
+.site { overflow-x: clip; }
+html, body { max-width: 100%; overflow-x: hidden; }
+
+@media (max-width: 1050px) {
+  .hero.hero-morocco .hero-back {
+    background-image:
+      linear-gradient(180deg, rgba(13,10,17,.74) 0%, rgba(13,10,17,.24) 34%, rgba(13,10,17,.10) 58%, rgba(13,10,17,.86) 100%),
+      url('/images/decor/hero-mobile-scene.webp');
+    background-size: 100% auto;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero.hero-morocco {
+    height: 100svh;
+    min-height: 740px;
+    max-height: 980px;
+    padding: 0;
+  }
+  .hero.hero-morocco .hero-back {
+    background-image:
+      linear-gradient(180deg, rgba(13,10,17,.74) 0%, rgba(13,10,17,.24) 34%, rgba(13,10,17,.10) 58%, rgba(13,10,17,.86) 100%),
+      url('/images/artworks/mobilebackroung.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+  }
+  .hero-morocco .hero-content {
+    top: 13%;
+    left: 6%;
+    right: 6%;
+    width: auto;
+    max-width: none;
+  }
+  .hero-morocco .eyebrow {
+    font-size: 8px;
+    letter-spacing: 2.8px;
+    margin-bottom: 14px;
+  }
+  .hero-morocco h1 {
+    font-size: clamp(42px, 12.4vw, 64px);
+    margin: 18px 0 14px;
+    letter-spacing: 0;
+  }
+  .hero-morocco h1 em {
+    font-size: clamp(17px, 4.8vw, 24px);
+    letter-spacing: 5px;
+    margin-top: 12px;
+  }
+  .hero-morocco .hero-content>p {
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 92%;
+    margin-top: 16px;
+  }
+  .hero-morocco .hero-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+  .hero-morocco .button-gold,
+  .hero-morocco .button-ghost {
+    padding: 12px 16px;
+    font-size: 10px;
+  }
+  .hero-morocco .hero-real-art {
+    right: 8%;
+    bottom: 112px;
+    width: 52%;
+    height: 270px;
+  }
+  .hero-morocco .hero-scroll { display: none; }
+  .hero-morocco .hero-bottom-strip { min-height: 92px; }
+}
+
+@media (max-width: 420px) {
+  .hero.hero-morocco { min-height: 720px; }
+  .hero-morocco .hero-content { top: 11%; left: 5%; right: 5%; }
+  .hero-morocco h1 { font-size: clamp(38px, 12.2vw, 54px); }
+  .hero-morocco h1 em { font-size: 17px; letter-spacing: 4px; }
+  .hero-morocco .hero-content>p { font-size: 13px; max-width: 94%; }
+  .hero-morocco .hero-actions { flex-direction: column; align-items: stretch; }
+  .hero-morocco .button-gold,
+  .hero-morocco .button-ghost { width: 100%; justify-content: center; }
+  .hero-morocco .hero-real-art { right: 6%; bottom: 104px; width: 58%; height: 240px; }
+}
+
+@media (min-width: 761px) and (max-width: 1050px) {
+  .hero.hero-morocco .hero-back {
+    background-position: center 46%;
+  }
+}
+
+/* SOCIAL POPUP */
+.social-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(10,7,9,.55);backdrop-filter:blur(6px)}
+.social-popup{position:relative;width:min(430px,88vw);max-height:88vh;overflow:auto;background:linear-gradient(180deg,#271b16,#1f1310);border:1px solid rgba(226,190,138,.35);border-radius:24px;box-shadow:0 30px 90px rgba(0,0,0,.6);color:#f8ead8;padding:34px 28px 30px;animation:socialIn .42s cubic-bezier(.22,1,.36,1) both}
+.social-popup-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.social-popup-head h2{font:20px/1.15 'Playfair Display';color:#fff0dc;letter-spacing:.4px;margin:0}
+.social-popup-head p{font-size:12px;color:#cbbda3;margin:4px 0 0}
+.social-close{position:absolute;top:16px;right:18px;background:none;border:none;color:#cbbda3;font-size:22px;line-height:1;padding:6px;cursor:pointer;border-radius:50%;transition:.2s}
+.social-close:hover{color:#fff;background:rgba(255,255,255,.08)}
+.social-list{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.social-item{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border:1px solid rgba(226,190,138,.3);border-radius:16px;background:rgba(10,7,8,.5);color:#f5ecd5;text-decoration:none;cursor:pointer;transition:.25s;font-size:14px;font-weight:500}
+.social-item:hover{border-color:#e8c18b;background:#33241e;color:#fff}
+.social-item-empty{opacity:.55;cursor:not-allowed;border-style:dashed}
+.social-item-empty:hover{background:transparent;color:#8a7a65;cursor:not-allowed}
+.social-icon{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(226,190,138,.35);background:rgba(16,11,10,.6);flex:0 0 auto}
+.social-item-empty .social-icon{border-color:rgba(226,190,138,.15)}
+.social-label{flex:1}
+.social-arrow{opacity:.5;transition:.2s}
+.social-item:hover .social-arrow{opacity:1;transform:translateX(3px)}
+.social-popup-foot{margin-top:8px;padding-top:16px;border-top:1px solid rgba(226,190,138,.2);color:#a89474;font-size:11px;letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.strip-icon{color:#e8c18b}
+
+/* ARTWORK DETAIL PAGE */
+.gallery-detail-page{max-width:1200px;margin:0 auto;padding:30px 7%;position:relative}
+.gallery-detail-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gallery-detail-head .gallery-back{font-size:12px}
+.gallery-detail-eyebrow{color:#e3bd8b;font-size:10px;letter-spacing:4px;text-transform:uppercase;margin:0 0 6px}
+.gallery-detail h1{font:32px/1.15 'Playfair Display';color:#fff0dc;margin:0 0 10px;letter-spacing:.5px}
+.gallery-detail-category{color:#cbbda3;font-size:13px;letter-spacing:.5px}
+.gallery-detail-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:26px;margin-top:22px;position:relative}
+.detail-main{position:relative;background:#1a110f;border:1px solid rgba(226,190,138,.25);border-radius:20px;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.5)}
+.detail-main .main-image{width:100%;height:72svh;background:#120c0a;display:grid;place-items:center;overflow:hidden;position:relative}
+.detail-main .main-image img{width:100%;height:100%;object-fit:contain;display:block}
+.detail-main .main-actions{position:absolute;bottom:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;z-index:4;gap:10px}
+.detail-main .main-actions button{background:rgba(10,7,9,.75);border:1px solid rgba(226,190,138,.4);color:#f8ead8;padding:10px 16px;border-radius:10px;font-size:11px;cursor:pointer;transition:.2s}
+.detail-main .main-actions button:hover{border-color:#e8c18b;background:#241813}
+.detail-thumbs{display:flex;flex-direction:column;gap:12px;min-width:210px}
+.detail-thumb{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid rgba(226,190,138,.25);border-radius:12px;background:#1a110f;cursor:pointer;transition:.2s;color:#ddd4c4;font-size:13px}
+.detail-thumb:hover{border-color:#e8c18b;background:#241813}
+.detail-thumb.active{border-color:#e8c18b;background:#2d2018;color:#fff}
+.detail-thumb img{width:74px;height:74px;object-fit:cover;border-radius:8px;background:#0a0605;flex:0 0 auto}
+.detail-thumb.active img{border:2px solid #e8c18b}
+.detail-info{display:flex;flex-direction:column;gap:16px;min-width:0}
+.detail-info h2{font:26px/1.2 'Playfair Display';color:#fff0dc;margin:0;letter-spacing:.4px}
+.detail-info .category{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#e3bd8b}
+.detail-info p{color:#d8d4cc;font-size:14px;line-height:1.7;margin:0}
+.detail-attr{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:6px}
+.detail-attr span{font-size:12px;color:#cbbda3;border-bottom:1px dashed rgba(226,190,138,.25);padding-bottom:4px}
+.availability-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:30px;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;margin-top:4px}
+.availability-badge.available{background:rgba(34,90,60,.25);color:#9fc7a6;border:1px solid rgba(159,199,166,.45)}
+.availability-badge.reserved{background:rgba(95,70,30,.25);color:#e3c58d;border:1px solid rgba(227,197,141,.45)}
+.availability-badge.sold{background:rgba(70,30,30,.3);color:#e3a3a3;border:1px solid rgba(227,163,163,.45)}
+.detail-price{font:20px 'Playfair Display';color:#fff0dc;margin-top:2px}
+.price-on-request{color:#cbbda3;font-size:13px;margin-top:2px}
+.detail-purchase{margin-top:10px;display:flex;flex-direction:column;gap:10px}
+.detail-purchase label{font-size:13px;color:#ddd4c4;display:flex;flex-direction:column;gap:6px}
+.detail-purchase input,.detail-purchase textarea{background:#120c0a;border:1px solid rgba(226,190,138,.3);color:#f8ead8;padding:10px 12px;border-radius:8px;font-size:13px;width:100%;box-sizing:border-box}
+.detail-purchase input:focus,.detail-purchase textarea:focus{border-color:#e8c18b;outline:none}
+.detail-purchase button.button-dark{margin-top:6px}
+
+.detail-lightbox{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;background:#080504;backdrop-filter:blur(8px);padding:24px}
+.detail-lightbox .lb-stage{position:relative;width:min(82vw,900px);height:min(82vh,700px);background:#000;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+.detail-lightbox .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.detail-lightbox button.lb-close{position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:5}
+.detail-lightbox button.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:5;transition:.2s}
+.detail-lightbox button.lb-arrow:hover{background:rgba(255,255,255,.25)}
+.detail-lightbox button.lb-prev{left:16px}
+.detail-lightbox button.lb-next{right:16px}
+.detail-lightbox .lb-counter{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);color:#e8c18b;font-size:12px;letter-spacing:2px;z-index:5}
+@media (max-width:900px){
+  .gallery-detail-grid{grid-template-columns:1fr;gap:16px}
+  .detail-thumbs{flex-direction:row;overflow:auto;gap:8px;min-width:0;padding-bottom:6px}
+  .detail-main .main-image{height:60svh}
+  .detail-thumb{min-width:110px}
+  .detail-lightbox .lb-stage{width:92vw;height:85vh}
+}
+
+@keyframes socialIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+
+
+
+
+
+/* ===== FINAL MOBILE HERO FIX ===== */
+
+@media (max-width: 760px) {
+
+  .nav-wa {
+    background: transparent !important;
+    color: #fff !important;
+    border: 1px solid rgba(255,255,255,.75) !important;
+    box-shadow: none !important;
+  }
+
+  .hero.hero-morocco {
+        min-height: 820px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: relative;
+  }
+
+  .hero-morocco .hero-back {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(20,12,15,.45),
+        rgba(20,12,15,.20) 55%,
+        rgba(15,12,15,.55)
+      ),
+      url('/images/artworks/mobilebackroung.png')
+      center center / cover no-repeat !important;
+  }
+
+  .hero-morocco .hero-content {
+    position: absolute !important;
+    top: 13% !important;
+    left: 6% !important;
+    right: 6% !important;
+    width: auto !important;
+    max-width: none !important;
+    text-align: center !important;
+    padding: 0 !important;
+    z-index: 4 !important;
+  }
+
+  .hero-morocco .eyebrow {
+    color: #fff0dc !important;
+    justify-content: center;
+    font-size: 9px !important;
+    letter-spacing: 3px !important;
+  }
+
+  .hero-morocco h1 {
+    color: #fff0dc !important;
+    font-size: clamp(40px, 11vw, 60px) !important;
+    line-height: 1.08 !important;
+    text-shadow: 0 3px 15px #0008;
+    margin: 18px 0 !important;
+  }
+
+  .hero-morocco h1 em {
+    color: #e9bd7e !important;
+    font-size: 22px !important;
+    letter-spacing: 5px !important;
+  }
+
+  .hero-morocco .hero-content > p {
+    color: #fff0dc !important;
+    font-size: 14px !important;
+    line-height: 1.7 !important;
+    max-width: 340px !important;
+    margin: 15px auto !important;
+  }
+
+  .hero-morocco .hero-actions {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    margin-top: 22px !important;
+  }
+
+  .hero-morocco .button-gold,
+  .hero-morocco .button-ghost {
+    width: auto !important;
+    min-height: 46px !important;
+    padding: 13px 17px !important;
+    font-size: 10px !important;
+    justify-content: center !important;
+  }
+
+  /* Hide the additional artwork image */
+  .hero-morocco .hero-real-art {
+    display: none !important;
+  }
+
+  .hero-morocco .hero-scroll {
+    display: none !important;
+  }
+
+  .hero-morocco .hero-bottom-strip {
+    display: none !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 420px) {
+
+  .hero.hero-morocco {
+    min-height: 800px !important;
+  }
+
+  .hero-morocco .hero-content {
+    top: 12% !important;
+  }
+
+  .hero-morocco h1 {
+    font-size: 42px !important;
+  }
+
+  .hero-morocco h1 em {
+    font-size: 18px !important;
+    letter-spacing: 4px !important;
+  }
+
+  .hero-morocco .hero-content > p {
+    font-size: 13px !important;
+  }
+
+  .hero-morocco .hero-actions {
+    flex-direction: column !important;
+  }
+
+  .hero-morocco .button-gold,
+  .hero-morocco .button-ghost {
+    width: 85% !important;
+  }
+
+  .hero-morocco .hero-real-art {
+    display: none !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+.jigsaw-board {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.jigsaw-slot {
+  overflow: visible;
+  background: #e9dfbd;
+  cursor: pointer;
+}
+
+.jigsaw-slot svg,
+.jigsaw-loose-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.jigsaw-loose-piece {
+  overflow: visible;
+  cursor: grab;
+  background: #e9dfbd;
+  border: none;
+  transition: transform .2s ease;
+}
+
+.jigsaw-loose-piece:hover {
+  transform: scale(1.04);
+}
+
+.jigsaw-loose-piece.is-selected {
+  outline: 2px solid #9b7950;
+  transform: scale(1.05);
+}
+
+@media (max-width: 480px) {
+  .jigsaw-board {
+    gap: 2px !important;
+  }
+
+  .jigsaw-tray {
+    gap: 5px !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+.jigsaw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 24px;
+}
+
+@media (max-width: 600px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(105px, 1fr);
+    gap: 10px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* =====================================
+   TAKI ART — JIGSAW PUZZLE
+   Original Moroccan visual identity
+===================================== */
+
+.art-puzzle-game {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  color: #38251c;
+  overflow: visible;
+}
+
+.art-puzzle-game-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: #946747;
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.art-puzzle-game h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 400;
+  color: #48291f;
+  margin: 0 0 25px;
+}
+
+/* Board + pieces side by side */
+.jigsaw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 24px;
+  align-items: start;
+  width: 100%;
+}
+
+/* Main board */
+.jigsaw-board {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  gap: 3px !important;
+  width: 100%;
+  max-width: 680px;
+  aspect-ratio: 1 / 1;
+  padding: 7px;
+  margin: 0;
+  background: #dfcfb0;
+  border: 1px solid #c8ae8e;
+  box-shadow: 0 8px 25px rgba(65, 39, 23, .10);
+}
+
+.jigsaw-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  aspect-ratio: 1 / 1;
+  overflow: visible;
+  border: 1px dashed #c6ad82;
+  border-radius: 0;
+  background: #f4ead7;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.jigsaw-slot:hover {
+  background: #ead8bc;
+  border-color: #a9794e;
+}
+
+.jigsaw-slot > span {
+  color: #b69a76;
+  font-size: clamp(6px, .8vw, 10px);
+  letter-spacing: .5px;
+}
+
+.jigsaw-slot.is-filled {
+  border: 0;
+  background: transparent;
+}
+
+.jigsaw-slot svg,
+.jigsaw-loose-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Pieces container */
+.jigsaw-tray {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  align-content: start;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-height: 680px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px;
+  background: #f8f0e4;
+  border: 1px solid #d6b98f;
+  box-shadow: 0 8px 25px rgba(65, 39, 23, .07);
+  scrollbar-width: thin;
+  scrollbar-color: #b88b62 #eee1cf;
+}
+
+.jigsaw-tray::-webkit-scrollbar {
+  width: 5px;
+}
+
+.jigsaw-tray::-webkit-scrollbar-track {
+  background: #eee1cf;
+}
+
+.jigsaw-tray::-webkit-scrollbar-thumb {
+  background: #b88b62;
+  border-radius: 10px;
+}
+
+/* Individual piece */
+.jigsaw-loose-piece {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  padding: 2px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  overflow: visible;
+  transition: transform .2s, filter .2s;
+}
+
+.jigsaw-loose-piece svg {
+  filter: drop-shadow(0 3px 4px rgba(59, 42, 26, .22));
+}
+
+.jigsaw-loose-piece:hover {
+  transform: scale(1.08);
+  filter: brightness(1.05);
+}
+
+.jigsaw-loose-piece.is-selected {
+  outline: 1px solid #a9794e;
+  outline-offset: 2px;
+  transform: scale(1.08);
+}
+
+/* Footer */
+.art-puzzle-game-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #d6c2a6;
+  color: #896c50;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.art-puzzle-game-footer button {
+  padding: 11px 17px;
+  border: 1px solid #b88b62;
+  border-radius: 0;
+  background: transparent;
+  color: #70452f;
+  font-size: 10px;
+  transition: .25s;
+}
+
+.art-puzzle-game-footer button:hover {
+  background: #48291f;
+  border-color: #48291f;
+  color: #fff0dc;
+}
+
+/* Hint and success */
+.art-puzzle-feedback {
+  min-height: 30px;
+  margin: 14px 0 0;
+  color: #897765;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.art-puzzle-feedback.is-done {
+  color: #76502f;
+}
+
+.art-puzzle-feedback strong {
+  display: block;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: #9b452b;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .art-puzzle-game {
+    padding: 18px;
+  }
+
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 15px;
+  }
+
+  .jigsaw-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 9px;
+    padding: 9px;
+  }
+}
+
+/* Mobile — keep board and pieces SIDE BY SIDE */
+@media (max-width: 600px) {
+  .art-puzzle-game {
+    padding: 12px;
+  }
+
+  .art-puzzle-game h3 {
+    font-size: 21px;
+    margin-bottom: 18px;
+  }
+
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 9px;
+    align-items: start;
+  }
+
+  .jigsaw-board {
+    gap: 2px !important;
+    padding: 4px;
+    width: 100%;
+  }
+
+  .jigsaw-tray {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px;
+    padding: 7px;
+    max-height: 75vw;
+    overflow-y: auto;
+    min-width: 0;
+  }
+
+  .jigsaw-loose-piece {
+    width: 100%;
+    padding: 1px;
+  }
+
+  .art-puzzle-game-head {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .art-puzzle-game-footer {
+    flex-wrap: wrap;
+    font-size: 9px;
+  }
+
+  .art-puzzle-game-footer button {
+    padding: 9px 12px;
+    font-size: 9px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(85px, 1fr);
+    gap: 6px;
+  }
+
+  .jigsaw-board {
+    padding: 3px;
+    gap: 1px !important;
+  }
+
+  .jigsaw-tray {
+    padding: 5px;
+    gap: 5px;
+    max-height: 72vw;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ==================================
+   TAKI ART - PUZZLE LAYOUT
+================================== */
+
+.art-puzzle-game {
+  width: 100%;
+  max-width: 100%;
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.art-puzzle-game * {
+  box-sizing: border-box;
+}
+
+.jigsaw-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 145px;
+  gap: 12px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 100%;
+}
+
+.jigsaw-board {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 3px !important;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-width: 0;
+  padding: 5px;
+  background: #dfcfb0;
+  border: 1px solid #d0b98f;
+  overflow: visible;
+}
+
+.jigsaw-slot {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  border: 1px dashed #c6ad82;
+  background: #f4ead7;
+  position: relative;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.jigsaw-slot > span {
+  font-size: clamp(5px, 1vw, 9px);
+  color: #c3ad8b;
+  letter-spacing: 0;
+}
+
+.jigsaw-slot.is-filled {
+  border: 0;
+  background: transparent;
+}
+
+.jigsaw-slot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jigsaw-tray {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: max-content;
+  align-content: start;
+  align-items: start;
+  gap: 9px !important;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  max-height: 100%;
+  padding: 7px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #eee3ce;
+  border: 1px solid #d8c5a3;
+  border-radius: 3px;
+  scrollbar-width: thin;
+  scrollbar-color: #b99a70 transparent;
+}
+
+.jigsaw-loose-piece {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  padding: 0 !important;
+  border: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+  overflow: visible;
+  transition: transform .2s, filter .2s;
+}
+
+.jigsaw-loose-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px #3b2a1a35);
+}
+
+.jigsaw-loose-piece:hover,
+.jigsaw-loose-piece.is-selected {
+  transform: translateY(-3px) scale(1.05);
+  filter: drop-shadow(0 3px 4px #9b714c55);
+}
+
+.jigsaw-loose-piece.is-selected {
+  outline: 1px solid #b88b54;
+  outline-offset: 2px;
+}
+
+.jigsaw-slot.can-select {
+  cursor: pointer;
+}
+
+/* Header and footer */
+
+.art-puzzle-game-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #a38b68;
+  margin-bottom: 10px;
+}
+
+.art-puzzle-game h3 {
+  font-size: clamp(17px, 2vw, 25px);
+  line-height: 1.25;
+  margin: 0 0 14px;
+  color: #49372c;
+}
+
+.art-puzzle-game-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: #9a805d;
+}
+
+.art-puzzle-game-footer button {
+  padding: 7px 12px;
+  border: 1px solid #cbb28d;
+  background: transparent;
+  color: #765b3e;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.art-puzzle-feedback {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #9a8567;
+}
+
+.art-puzzle-feedback.is-done {
+  color: #67805b;
+}
+
+/* Tablet */
+
+@media (max-width: 900px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1fr) 125px;
+    gap: 9px;
+  }
+
+  .jigsaw-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 7px !important;
+    padding: 5px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .jigsaw-board {
+    gap: 2px !important;
+    padding: 3px;
+  }
+
+  .jigsaw-tray {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 4px;
+  }
+
+  .jigsaw-slot > span {
+    font-size: 5px;
+  }
+
+  .art-puzzle-game h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .art-puzzle-game-head {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .art-puzzle-game-footer {
+    font-size: 10px;
+  }
+}
+
+/* Very small phones */
+
+@media (max-width: 380px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .jigsaw-tray {
+    gap: 4px !important;
+    padding: 3px;
+  }
+
+  .art-puzzle-game h3 {
+    font-size: 15px;
+  }
+}
+
+
+
+.jigsaw-board {
+  gap: 1px !important;
+  padding: 3px;
+}
+
+.jigsaw-tray {
+  gap: 5px !important;
+}
+
+
+
+
+/* Remove visual gaps between placed puzzle pieces */
+
+.jigsaw-slot.is-filled {
+  position: relative;
+  z-index: 2;
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.jigsaw-slot.is-filled svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: scale(1.18);
+  transform-origin: center;
+  overflow: visible;
+}
+
+.jigsaw-board {
+  gap: 0 !important;
+  padding: 3px !important;
+  overflow: visible !important;
+}
+
+
+
+
+/* FIX: board rows spacing */
+
+.jigsaw-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 145px !important;
+  align-items: start !important;
+  gap: 12px !important;
+}
+
+.jigsaw-board {
+  width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+  align-self: start !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(8, minmax(0, 1fr)) !important;
+
+  gap: 1px !important;
+  padding: 3px !important;
+}
+
+.jigsaw-slot {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+}
+
+.jigsaw-tray {
+    
+  align-self: start !important;
+}
+
+
+
+
+/* =====================================
+   TAKI ART PUZZLE - FINAL LAYOUT FIX
+===================================== */
+
+.jigsaw-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 145px !important;
+  align-items: start !important;
+  gap: 10px !important;
+  width: 100%;
+}
+
+.jigsaw-board {
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(8, minmax(0, 1fr)) !important;
+  gap: 1px !important;
+
+  width: 100% !important;
+    aspect-ratio: 1 / 1 !important;
+  align-self: start !important;
+
+  padding: 3px !important;
+  box-sizing: border-box !important;
+  overflow: visible !important;
+}
+
+.jigsaw-slot {
+  display: grid;
+  place-items: center;
+
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0;
+  min-height: 0 !important;
+
+  aspect-ratio: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  overflow: visible;
+  position: relative;
+}
+
+.jigsaw-slot.is-filled {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.jigsaw-slot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.jigsaw-tray {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: max-content !important;
+  align-content: start !important;
+  align-items: start !important;
+
+  width: 100% !important;
+  min-width: 0;
+  min-height: 0 !important;
+  max-height: none;
+
+  padding: 6px !important;
+  gap: 7px !important;
+
+  box-sizing: border-box !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  background: #eee3ce;
+  border: 1px solid #d8c5a3;
+  scrollbar-width: thin;
+  scrollbar-color: #b99a70 transparent;
+}
+
+.jigsaw-loose-piece {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+
+  padding: 0 !important;
+  border: 0;
+  background: transparent;
+
+  cursor: grab;
+  touch-action: none;
+}
+
+.jigsaw-loose-piece svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+
+  .jigsaw-board {
+    gap: 1px !important;
+    padding: 2px !important;
+  }
+
+  .jigsaw-tray {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 4px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) !important;
+    gap: 5px !important;
+  }
+}
+
+
+
+
+
+/* FINAL PUZZLE HEIGHT FIX */
+
+.jigsaw-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) 145px !important;
+  align-items: start !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.jigsaw-board {
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) !important;
+  grid-template-rows: repeat(8, minmax(0, 1fr)) !important;
+  gap: 0 !important;
+  padding: 3px !important;
+}
+
+.jigsaw-tray {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: max-content !important;
+  align-content: start !important;
+
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  padding: 6px !important;
+  gap: 7px !important;
+  background: #eee3ce !important;
+  border: 1px solid #d8c5a3 !important;
+}
+
+.jigsaw-loose-piece {
+  width: 100% !important;
+  min-width: 0 !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .jigsaw-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+    gap: 7px !important;
+  }
+
+  .jigsaw-tray {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+    padding: 4px !important;
   }
 }

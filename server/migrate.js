@@ -88,8 +88,10 @@ try {
       },
       settings: {
         whatsapp: '212668880711',
-        email: '',
+        email: 'ilhametaki1992@gmail.com',
         instagram: '',
+        linkedin: '',
+        facebook: '',
         logo: 'TAKI ART'
       },
       messages: []
@@ -175,6 +177,74 @@ try {
     );
 
     console.log('Applied artists and purchase requests migration.');
+  }
+
+  // Migration 003: artwork gallery images
+  const [done3] = await db.execute(
+    'SELECT migration FROM migrations WHERE migration = ?',
+    ['003_artwork_images.sql']
+  );
+
+  if (!done3.length) {
+    const sql3 = fs.readFileSync(
+      path.join(here, 'migrations/003_artwork_images.sql'),
+      'utf8'
+    );
+
+    await db.query(sql3);
+
+    await db.execute(
+      'INSERT INTO migrations(migration) VALUES(?)',
+      ['003_artwork_images.sql']
+    );
+
+    console.log('Applied artwork gallery images migration.');
+  }
+
+  // Ensure the public CMS document exists without overwriting saved admin content.
+  const [cmsRows] = await db.execute(
+    'SELECT content_json FROM site_content WHERE content_key = ?',
+    ['cms']
+  );
+
+  if (!cmsRows.length) {
+    const cmsFallback = {
+      ateliers: [],
+      collections: [
+        'Cities & Memory',
+        'Women & Identity',
+        'Heritage & Symbols'
+      ],
+      profile: {
+        name: 'Ilhame Taki',
+        bio: '',
+        instagram: '',
+        location: 'Rabat–Salé, Morocco'
+      },
+      wearable: {
+        title: 'Wearable Art',
+        description: '',
+        image: '/images/wearable/wearable-01.jpg'
+      },
+      settings: {
+        whatsapp: '212668880711',
+        email: 'ilhametaki1992@gmail.com',
+        instagram: '',
+        linkedin: '',
+        facebook: '',
+        logo: 'TAKI ART'
+      },
+      messages: []
+    };
+
+    await db.execute(
+      `INSERT INTO site_content(content_key, content_json)
+       VALUES(?, ?)
+       ON DUPLICATE KEY UPDATE content_key = content_key`,
+      ['cms', JSON.stringify(cmsFallback)]
+    );
+
+    console.log('Created default CMS document.');
   }
 
   // Create admin account if it does not already exist
