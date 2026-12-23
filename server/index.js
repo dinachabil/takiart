@@ -222,19 +222,27 @@ function validateArtworkPayload(body, { partial = false } = {}) {
 
   if (!partial || body.published !== undefined) data.published = ![false, 0, '0', 'false'].includes(body.published);
 
-  if (!partial || body.image !== undefined) {
+  // Main image is optional when an images array is provided.
+  if (body.image !== undefined) {
     const image = normalizeImageUrl(body.image);
     if (!image) errors.push('Image path is invalid');
     data.image = image;
   }
 
+  // Normalize all artwork images.
   if (body.images !== undefined) {
-    if (!Array.isArray(body.images)) errors.push('Images must be an array');
-    else {
+    if (!Array.isArray(body.images)) {
+      errors.push('Images must be an array');
+    } else {
       const images = normalizeImagesList(body.images, data.image);
       if (!images.length) errors.push('At least one artwork image is required');
       data.images = images;
     }
+  }
+
+  // A new artwork must have at least one image.
+  if (!partial && !data.image && !data.images?.length) {
+    errors.push('At least one artwork image is required');
   }
 
   return { errors, data };
@@ -432,15 +440,33 @@ app.get('/api/admin/artworks/:id', auth, asyncRoute(async (req, res) => {
 
 app.post('/api/admin/artworks', auth, asyncRoute(async (req, res) => {
   const { data, errors } = validateArtworkPayload(req.body || {});
-  if (errors.length) return res.status(400).json({ error: errors[0], errors });
+
+  if (errors.length) {
+    return res.status(400).json({ error: errors[0], errors });
+  }
+
   if (data.artistId && !(await assertArtistExists(data.artistId))) {
     return res.status(400).json({ error: 'Selected artist does not exist' });
   }
 
+  // Use all submitted images, or the main image as fallback.
+  const artworkImages = data.images?.length
+    ? data.images
+    : [{
+        image: data.image,
+        is_primary: true,
+        sort_order: 0
+      }];
+
   const connection = await pool.getConnection();
+
   try {
     await connection.beginTransaction();
-    const [orders] = await connection.query('SELECT COALESCE(MAX(sort_order),0)+1 AS nextSort FROM artworks');
+
+    const [orders] = await connection.query(
+      'SELECT COALESCE(MAX(sort_order),0)+1 AS nextSort FROM artworks'
+    );
+
     const [result] = await connection.execute(
       `INSERT INTO artworks
         (title,category,image,description,is_published,artist_id,price,currency,dimensions,medium,availability,sort_order)
@@ -448,7 +474,7 @@ app.post('/api/admin/artworks', auth, asyncRoute(async (req, res) => {
       [
         data.title,
         data.category,
-        data.images[0].image,
+        artworkImages[0].image,
         data.description || '',
         data.published ? 1 : 0,
         data.artistId || null,
@@ -460,13 +486,27 @@ app.post('/api/admin/artworks', auth, asyncRoute(async (req, res) => {
         orders[0].nextSort
       ]
     );
-    await replaceArtworkImages(connection, result.insertId, data.images);
-    const artwork = await loadArtworkWithImages(result.insertId, connection);
+
+    // Save all artwork images.
+    await replaceArtworkImages(
+      connection,
+      result.insertId,
+      artworkImages
+    );
+
+    const artwork = await loadArtworkWithImages(
+      result.insertId,
+      connection
+    );
+
     await connection.commit();
+
     res.status(201).json(artwork);
+
   } catch (error) {
     await connection.rollback();
     throw error;
+
   } finally {
     connection.release();
   }
@@ -901,7 +941,7 @@ function cleanupFiles(files) {
 
 app.post('/api/admin/upload', auth, upload.single('image'), (req, res) => {
   if (!req.file) return res.status(400).json({ error: 'Choose an image (JPG, PNG, WEBP or GIF), max 8 MB' });
-  if (!isSupportedImage(req.file.buffer)) {
+  if (!isSupportedImage(fs.readFileSync(req.file.path))) {
     cleanupFiles([req.file]);
     return res.status(400).json({ error: 'That file is not a valid image' });
   }
@@ -912,7 +952,7 @@ app.post('/api/admin/artworks/:id/images', auth, upload.array('images', 12), asy
   const artworkId = parsePositiveId(req.params.id);
   if (!artworkId) return res.status(400).json({ error: 'Invalid artwork id' });
   if (!req.files?.length) return res.status(400).json({ error: 'Choose at least one image (JPG, PNG, WEBP or GIF), max 8 MB each' });
-  if (req.files.some(file => !isSupportedImage(file.buffer))) {
+  if (req.files.some(file => !isSupportedImage(fs.readFileSync(file.path)))) {
     cleanupFiles(req.files);
     return res.status(400).json({ error: 'One or more files are not valid images' });
   }

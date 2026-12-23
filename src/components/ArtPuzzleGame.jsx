@@ -4,7 +4,7 @@ import React, {
   useState,
   useEffect,
   useRef,
-  useId
+  useId,
 } from 'react';
 
 const SIZE = 8;
@@ -20,9 +20,7 @@ const INITIAL_PLACED = [
 ];
 
 const createInitialPlaced = () =>
-  Object.fromEntries(
-    INITIAL_PLACED.map(index => [index, index])
-  );
+  Object.fromEntries(INITIAL_PLACED.map(index => [index, index]));
 
 const shuffleOrder = () => {
   const pieces = Array.from({ length: TOTAL }, (_, i) => i);
@@ -38,30 +36,33 @@ const shuffleOrder = () => {
 const labels = {
   en: {
     title: 'Assemble the artwork, piece by piece',
-    hint: 'Place each piece in any empty square. Tap a piece, then tap a square.',
+    hint: 'Select a piece, then select a square. You can also drag and drop pieces.',
     shuffle: 'Restart puzzle',
     solved: 'The artwork is complete!',
     success: 'You brought the image together.',
     moves: 'PLACED',
     pieces: 'PIECES',
+    tray: 'Loose pieces',
   },
   fr: {
     title: 'Recomposez l’œuvre, pièce par pièce',
-    hint: 'Placez chaque pièce dans une case libre. Touchez une pièce puis une case.',
+    hint: 'Sélectionnez une pièce puis une case. Vous pouvez aussi déplacer les pièces.',
     shuffle: 'Recommencer',
     solved: 'L’œuvre est reconstituée !',
     success: 'Vous avez assemblé l’image.',
     moves: 'POSÉES',
     pieces: 'PIÈCES',
+    tray: 'Pièces restantes',
   },
   ar: {
     title: 'ركّبوا اللوحة قطعةً قطعة',
-    hint: 'ضعوا كل قطعة في أي خانة فارغة. اضغطوا على القطعة ثم الخانة.',
+    hint: 'اختاروا قطعة ثم اختاروا الخانة. يمكنكم أيضاً سحب القطع وإفلاتها.',
     shuffle: 'إعادة اللعبة',
     solved: 'اكتملت اللوحة الفنية!',
     success: 'نجحتم في تركيب الصورة.',
     moves: 'مركّبة',
     pieces: 'قطع',
+    tray: 'القطع المتبقية',
   },
 };
 
@@ -126,17 +127,29 @@ export default function ArtPuzzleGame({ lang = 'fr' }) {
   const [placed, setPlaced] = useState(createInitialPlaced);
   const [selected, setSelected] = useState(null);
   const [dragging, setDragging] = useState(null);
-
-  const touchRef = useRef(null);
-  const boardRef = useRef(null);
-
-  const [touch, setTouch] = useState(null);
+  const [dragPosition, setDragPosition] = useState(null);
   const [boardHeight, setBoardHeight] = useState(0);
 
-  const placedCount = Object.keys(placed).length;
-  const done = placedCount === TOTAL;
+  const boardRef = useRef(null);
+  const trayRef = useRef(null);
+  const pointerRef = useRef(null);
 
-  // Measure board height and keep tray at the same height
+  const placedCount = Object.keys(placed).length;
+
+  // The puzzle is solved only when every piece is in its correct position.
+  const done = useMemo(
+    () =>
+      Array.from({ length: TOTAL }, (_, slot) => slot)
+        .every(slot => placed[slot] === slot),
+    [placed]
+  );
+
+  const remaining = useMemo(() => {
+    const usedPieces = new Set(Object.values(placed));
+    return order.filter(piece => !usedPieces.has(piece));
+  }, [order, placed]);
+
+  // Keep the tray height aligned with the board.
   useEffect(() => {
     const board = boardRef.current;
     if (!board) return;
@@ -150,103 +163,238 @@ export default function ArtPuzzleGame({ lang = 'fr' }) {
     const observer = new ResizeObserver(updateHeight);
     observer.observe(board);
 
-    return () => observer.disconnect();
+    window.addEventListener('resize', updateHeight);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', updateHeight);
+    };
   }, []);
 
-  const remaining = useMemo(() => {
-    const usedPieces = new Set(Object.values(placed));
-    return order.filter(piece => !usedPieces.has(piece));
-  }, [order, placed]);
-
-  // Place any piece in any empty slot
-  const place = (piece, slot) => {
-    if (piece == null || done) return;
+  // Move a piece from the tray or swap two board pieces.
+  const movePiece = (source, targetSlot) => {
+    if (!source || done) return;
 
     setPlaced(current => {
-      if (current[slot] !== undefined) return current;
+      const next = { ...current };
 
-      return {
-        ...current,
-        [slot]: piece,
-      };
+      if (source.type === 'tray') {
+        // Don't allow the same piece to be placed twice.
+        if (Object.values(current).includes(source.piece)) {
+          return current;
+        }
+
+        // If occupied, the previous piece returns to the tray.
+        next[targetSlot] = source.piece;
+        return next;
+      }
+
+      if (source.type === 'board') {
+        const sourceSlot = source.slot;
+
+        if (sourceSlot === targetSlot) return current;
+
+        const sourcePiece = next[sourceSlot];
+        const targetPiece = next[targetSlot];
+
+        if (sourcePiece === undefined) return current;
+
+        // Swap the two pieces if the target is occupied.
+        if (targetPiece !== undefined) {
+          next[sourceSlot] = targetPiece;
+        } else {
+          delete next[sourceSlot];
+        }
+
+        next[targetSlot] = sourcePiece;
+        return next;
+      }
+
+      return current;
     });
 
     setSelected(null);
     setDragging(null);
-    setTouch(null);
+    setDragPosition(null);
   };
 
-  // Restart puzzle
-  function restart() {
+  // Select a loose piece.
+  const selectTrayPiece = piece => {
+    setSelected(current =>
+      current?.type === 'tray' && current.piece === piece
+        ? null
+        : { type: 'tray', piece }
+    );
+  };
+
+  // Select a board piece or place the selected piece.
+  const handleSlotClick = slot => {
+    if (done) return;
+
+    if (selected) {
+      if (selected.type === 'board') {
+        movePiece(selected, slot);
+      } else {
+        movePiece(selected, slot);
+      }
+      return;
+    }
+
+    if (placed[slot] !== undefined) {
+      setSelected({
+        type: 'board',
+        slot,
+        piece: placed[slot],
+      });
+    }
+  };
+
+  // Click a tray piece.
+  const handleTrayPieceClick = piece => {
+    if (done) return;
+
+    if (selected?.type === 'board') {
+      movePiece(
+        { type: 'tray', piece },
+        selected.slot
+      );
+      return;
+    }
+
+    selectTrayPiece(piece);
+  };
+
+  // Return a board piece to the tray.
+  const returnToTray = slot => {
+    if (done) return;
+
+    setPlaced(current => {
+      const next = { ...current };
+      delete next[slot];
+      return next;
+    });
+
+    setSelected(null);
+    setDragging(null);
+  };
+
+  // Clicking an empty part of the tray returns a selected board piece.
+  const handleTrayAreaClick = () => {
+    if (selected?.type === 'board') {
+      returnToTray(selected.slot);
+    } else {
+      setSelected(null);
+    }
+  };
+
+  // Restart the puzzle.
+  const restart = () => {
     setOrder(shuffleOrder());
     setPlaced(createInitialPlaced());
     setSelected(null);
     setDragging(null);
-    setTouch(null);
-    touchRef.current = null;
-  }
+    setDragPosition(null);
+    pointerRef.current = null;
+  };
 
-  // Mobile touch
-  const startTouch = (e, piece) => {
-    e.preventDefault();
+  // Start custom pointer dragging (mouse, pen or touch).
+  const startPointerDrag = (event, source) => {
+    if (done) return;
 
-    const p = e.touches[0];
+    event.preventDefault();
 
-    touchRef.current = {
-      piece,
-      x: p.clientX,
-      y: p.clientY,
+    pointerRef.current = {
+      source,
+      startX: event.clientX,
+      startY: event.clientY,
+      x: event.clientX,
+      y: event.clientY,
+      moved: false,
     };
 
-    setTouch(touchRef.current);
-    setSelected(null);
-    setDragging(null);
-  };
-
-  const moveTouch = (e) => {
-    if (!touchRef.current) return;
-
-    e.preventDefault();
-
-    const p = e.touches[0];
-
-    touchRef.current = {
-      ...touchRef.current,
-      x: p.clientX,
-      y: p.clientY,
-    };
-
-    setTouch(touchRef.current);
-  };
-
-  const endTouch = () => {
-    if (!touchRef.current) return;
-
-    const { piece, x, y } = touchRef.current;
-
-    touchRef.current = null;
-    setTouch(null);
-
-    const target = document.elementFromPoint(x, y);
-    const slotEl = target?.closest?.('[data-slot]');
-
-    if (slotEl) {
-      place(piece, Number(slotEl.dataset.slot));
-    }
-  };
-
-  useEffect(() => {
-    window.addEventListener('touchmove', moveTouch, {
-      passive: false,
+    setDragging(source);
+    setDragPosition({
+      x: event.clientX,
+      y: event.clientY,
     });
+  };
 
-    window.addEventListener('touchend', endTouch);
+  // Track pointer movement.
+  useEffect(() => {
+    const handlePointerMove = event => {
+      if (!pointerRef.current) return;
+
+      const pointer = pointerRef.current;
+
+      const distance = Math.hypot(
+        event.clientX - pointer.startX,
+        event.clientY - pointer.startY
+      );
+
+      if (distance > 7) {
+        pointer.moved = true;
+      }
+
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+
+      setDragPosition({
+        x: event.clientX,
+        y: event.clientY,
+      });
+    };
+
+    const handlePointerUp = event => {
+      const pointer = pointerRef.current;
+      if (!pointer) return;
+
+      pointerRef.current = null;
+
+      const target = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+      );
+
+      const slotElement = target?.closest?.('[data-slot]');
+      const trayElement = target?.closest?.('[data-tray]');
+
+      if (pointer.moved) {
+        if (slotElement) {
+          movePiece(
+            pointer.source,
+            Number(slotElement.dataset.slot)
+          );
+        } else if (
+          trayElement &&
+          pointer.source.type === 'board'
+        ) {
+          returnToTray(pointer.source.slot);
+        }
+      } else {
+        // A simple tap selects the piece.
+        setSelected(pointer.source);
+      }
+
+      setDragging(null);
+      setDragPosition(null);
+    };
+
+    const handlePointerCancel = () => {
+      pointerRef.current = null;
+      setDragging(null);
+      setDragPosition(null);
+    };
+
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerCancel);
 
     return () => {
-      window.removeEventListener('touchmove', moveTouch);
-      window.removeEventListener('touchend', endTouch);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerCancel);
     };
-  }, []);
+  }, [done]);
 
   return (
     <div
@@ -277,41 +425,86 @@ export default function ArtPuzzleGame({ lang = 'fr' }) {
           role="group"
           aria-label="Jigsaw puzzle board"
         >
-          {Array.from({ length: TOTAL }, (_, slot) => (
-            <button
-              key={slot}
-              type="button"
-              className={`jigsaw-slot ${
-                placed[slot] !== undefined ? 'is-filled' : ''
-              } ${selected !== null ? 'can-select' : ''}`}
-              data-slot={slot}
-              onDragOver={e => e.preventDefault()}
-              onDrop={() => {
-                if (dragging !== null) {
-                  place(dragging, slot);
-                }
-              }}
-              onClick={() => {
-                if (selected !== null) {
-                  place(selected, slot);
-                }
-              }}
-              aria-label={`Puzzle position ${slot + 1}`}
-            >
-              {placed[slot] !== undefined ? (
-                <PieceShape piece={placed[slot]} />
-              ) : (
-                <span>{String(slot + 1).padStart(2, '0')}</span>
-              )}
-            </button>
-          ))}
+          {Array.from({ length: TOTAL }, (_, slot) => {
+            const piece = placed[slot];
+            const isFilled = piece !== undefined;
+
+            const isSelected =
+              selected?.type === 'board' &&
+              selected.slot === slot;
+
+            return (
+              <button
+                key={slot}
+                type="button"
+                className={[
+                  'jigsaw-slot',
+                  isFilled ? 'is-filled' : '',
+                  selected ? 'can-select' : '',
+                  isSelected ? 'is-selected' : '',
+                ].join(' ')}
+                data-slot={slot}
+                onClick={() => handleSlotClick(slot)}
+                onDragOver={event => event.preventDefault()}
+                onDrop={event => {
+                  event.preventDefault();
+
+                  if (dragging) {
+                    movePiece(dragging, slot);
+                  }
+                }}
+                onPointerDown={event => {
+                  if (isFilled) {
+                    startPointerDrag(event, {
+                      type: 'board',
+                      slot,
+                      piece,
+                    });
+                  }
+                }}
+                aria-label={`Puzzle position ${slot + 1}`}
+              >
+                {isFilled ? (
+                  <PieceShape piece={piece} />
+                ) : (
+                  <span>
+                    {String(slot + 1).padStart(2, '0')}
+                  </span>
+                )}
+
+                {isFilled && (
+                  <span
+                    className="return-piece"
+                    title="Return piece to tray"
+                    onClick={event => {
+                      event.stopPropagation();
+                      returnToTray(slot);
+                    }}
+                  >
+                    ×
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Loose pieces */}
         {!done && (
           <div
+            ref={trayRef}
             className="jigsaw-tray"
-            aria-label="Loose puzzle pieces"
+            data-tray="true"
+            aria-label={t.tray}
+            onClick={handleTrayAreaClick}
+            onDragOver={event => event.preventDefault()}
+            onDrop={event => {
+              event.preventDefault();
+
+              if (dragging?.type === 'board') {
+                returnToTray(dragging.slot);
+              }
+            }}
             style={{
               height: boardHeight ? `${boardHeight}px` : 'auto',
               maxHeight: boardHeight ? `${boardHeight}px` : 'none',
@@ -319,43 +512,62 @@ export default function ArtPuzzleGame({ lang = 'fr' }) {
               overflowX: 'hidden',
             }}
           >
-            {remaining.map(piece => (
-              <button
-                key={piece}
-                type="button"
-                draggable
-                className={`jigsaw-loose-piece ${
-                  selected === piece ? 'is-selected' : ''
-                }`}
-                onDragStart={() => setDragging(piece)}
-                onDragEnd={() => setDragging(null)}
-                onTouchStart={e => startTouch(e, piece)}
-                onClick={() => {
-                  setSelected(selected === piece ? null : piece);
-                }}
-                aria-label={`Select puzzle piece ${piece + 1}`}
-              >
-                <PieceShape piece={piece} />
-              </button>
-            ))}
+            {remaining.map(piece => {
+              const isSelected =
+                selected?.type === 'tray' &&
+                selected.piece === piece;
+
+              return (
+                <button
+                  key={piece}
+                  type="button"
+                  draggable
+                  className={[
+                    'jigsaw-loose-piece',
+                    isSelected ? 'is-selected' : '',
+                  ].join(' ')}
+                  onClick={event => {
+                    event.stopPropagation();
+                    handleTrayPieceClick(piece);
+                  }}
+                  onDragStart={() => {
+                    setDragging({
+                      type: 'tray',
+                      piece,
+                    });
+                  }}
+                  onDragEnd={() => setDragging(null)}
+                  onPointerDown={event => {
+                    startPointerDrag(event, {
+                      type: 'tray',
+                      piece,
+                    });
+                  }}
+                  aria-label={`Select puzzle piece ${piece + 1}`}
+                >
+                  <PieceShape piece={piece} />
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
 
-      {/* Touch dragged piece */}
-      {touch && (
+      {/* Custom dragged piece preview */}
+      {dragging && dragPosition && (
         <div
+          className="jigsaw-drag-preview"
           style={{
             position: 'fixed',
-            left: touch.x - 35,
-            top: touch.y - 35,
+            left: dragPosition.x - 35,
+            top: dragPosition.y - 35,
             width: 70,
             height: 70,
-            zIndex: 999,
+            zIndex: 9999,
             pointerEvents: 'none',
           }}
         >
-          <PieceShape piece={touch.piece} />
+          <PieceShape piece={dragging.piece} />
         </div>
       )}
 
@@ -372,9 +584,7 @@ export default function ArtPuzzleGame({ lang = 'fr' }) {
 
       {/* Feedback */}
       <p
-        className={`art-puzzle-feedback ${
-          done ? 'is-done' : ''
-        }`}
+        className={`art-puzzle-feedback ${done ? 'is-done' : ''}`}
         aria-live="polite"
       >
         {done ? (
